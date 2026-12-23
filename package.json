@@ -7,7 +7,7 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "test": "jest --runInBand",
+    "test": "tsx --test __tests__/*.test.ts",
     "typecheck": "tsc --noEmit",
     "export": "expo export --platform all"
   },
@@ -21,10 +21,9 @@
     "react-native-svg": "15.12.1"
   },
   "devDependencies": {
-    "@types/jest": "29.5.14",
     "@types/react": "~19.1.10",
-    "jest": "29.7.0",
-    "jest-expo": "~54.0.0",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "@types/node": "^22.19.0",
+    "tsx": "^4.20.6"
   }
 }
