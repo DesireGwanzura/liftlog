@@ -51,7 +51,7 @@ export default function App() {
   const [exercise, setExercise] = useState(EXERCISES[0]);
   const [weight, setWeight] = useState('40');
   const [reps, setReps] = useState('10');
-  const [sets, setSets] = useState<LoggedSet[]>([{ weight: 40, reps: 10 }, { weight: 40, reps: 10 }, { weight: 40, reps: 8 }]);
+  const [sets, setSets] = useState<LoggedSet[]>([]);
   const entrance = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -78,14 +78,14 @@ export default function App() {
   function addSet() {
     const w = Number(weight);
     const r = Number(reps);
-    if (Number.isFinite(w) && Number.isFinite(r) && w > 0 && r > 0) setSets(current => [...current, { weight: w, reps: r }]);
+    if (Number.isFinite(w) && Number.isFinite(r) && w > 0 && Number.isInteger(r) && r > 0) setSets(current => [...current, { weight: w, reps: r }]);
   }
 
   function saveWorkout() {
-    if (!sets.length) return;
+    if (!sets.length || sets.some(set => !Number.isFinite(set.weight) || set.weight <= 0 || !Number.isInteger(set.reps) || set.reps <= 0)) return;
     const workout: Workout = { id: String(Date.now()), date: new Date().toISOString(), exercise: exercise.name, sets };
     setWorkouts(current => [workout, ...current]);
-    setSets([{ weight: Number(weight) || 0, reps: Number(reps) || 0 }]);
+    setSets([]);
     setModal(false);
   }
 
@@ -99,14 +99,14 @@ export default function App() {
       <Animated.View style={animatedStyle}>
         {tab === 'Home' && <>
           <View style={styles.greetingRow}>
-            <View><Text style={styles.muted}>WEDNESDAY · LET'S GET STRONGER</Text><Text style={styles.heading}>Make it <Text style={styles.green}>count.</Text></Text></View>
+            <View><Text style={styles.muted}>{new Date().toLocaleDateString(undefined, { weekday: 'long' }).toUpperCase()} · LET'S GET STRONGER</Text><Text style={styles.heading}>Make it <Text style={styles.green}>count.</Text></Text></View>
             <ProgressRing progress={Math.min(totalSets / 20 * 100, 100)} />
           </View>
           <Card style={styles.hero}>
             <View style={styles.heroTop}><Text style={styles.heroLabel}>TOTAL LIFTED VOLUME</Text><Text style={styles.liveDot}>● LIVE</Text></View>
             <View style={styles.heroNumberRow}><Text style={styles.heroNumber}>{Math.round(totalVolume).toLocaleString()}</Text><Text style={styles.heroUnit}>KG</Text></View>
             <Text style={styles.heroFoot}>Across all your logged workouts</Text>
-            <View style={styles.heroLine}><View style={[styles.heroLineFill, { width: totalVolume ? '68%' : '4%' }]} /></View>
+            <View style={styles.heroLine}><View style={[styles.heroLineFill, { width: `${Math.min((totalSets / 20) * 100, 100)}%` }]} /></View>
           </Card>
           <View style={styles.statsRow}>
             <Card style={styles.stat}><Text style={styles.statIcon}>◉</Text><Text style={styles.statValue}>{workouts.length}</Text><Text style={styles.statLabel}>WORKOUTS</Text></Card>
@@ -155,7 +155,7 @@ export default function App() {
           <Text style={styles.fieldLabel}>SETS · {sets.length} TOTAL</Text>
           <ScrollView style={styles.setList} nestedScrollEnabled>{sets.map((set, index) => <View key={index} style={styles.setLine}><Text style={styles.setIndex}>SET {index + 1}</Text><Text style={styles.setDetail}>{set.weight} kg  ×  {set.reps} reps</Text><Pressable onPress={() => setSets(current => current.filter((_, i) => i !== index))}><Text style={styles.removeSet}>×</Text></Pressable></View>)}</ScrollView>
           <View style={styles.modalSummary}><Text style={styles.muted}>SESSION VOLUME</Text><Text style={styles.summaryValue}>{calculateVolume(sets).toLocaleString()} kg</Text></View>
-          <Pressable onPress={saveWorkout} style={styles.primaryButton}><Text style={styles.primaryButtonText}>SAVE WORKOUT  ↗</Text></Pressable>
+          <Pressable disabled={!sets.length} onPress={saveWorkout} style={[styles.primaryButton, !sets.length && { opacity: 0.4 }]}><Text style={styles.primaryButtonText}>SAVE WORKOUT  ↗</Text></Pressable>
         </View>
       </KeyboardAvoidingView>
     </Modal>
