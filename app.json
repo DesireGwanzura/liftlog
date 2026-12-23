@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "LiftLog",
+    "slug": "liftlog",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "liftlog",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.desiregwanzura.liftlog"
+    },
+    "android": {
+      "package": "com.desiregwanzura.liftlog",
+      "adaptiveIcon": {
+        "backgroundColor": "#10130F"
+      }
+    }
+  }
+}
