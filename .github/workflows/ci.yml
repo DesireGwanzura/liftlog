@@ -2,7 +2,7 @@ name: LiftLog CI
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
       - run: npm install
       - run: npx expo prebuild --platform ios --no-install
       - run: |
-          xcodebuild -workspace ios/LiftLog.xcworkspace \
+          xcodebuild -project ios/LiftLog.xcodeproj \
             -scheme LiftLog \
             -configuration Debug \
             -sdk iphonesimulator \

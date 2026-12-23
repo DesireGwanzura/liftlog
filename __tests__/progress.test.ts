@@ -13,10 +13,12 @@ test('uses the actual weight for a single rep', () => {
 test('rejects invalid one-rep max inputs', () => {
   assert.throws(() => estimateOneRepMax(-1, 5));
   assert.throws(() => estimateOneRepMax(50, 0));
+  assert.throws(() => estimateOneRepMax(50, 2.5));
 });
 
 test('calculates total training volume across sets', () => {
   assert.equal(calculateVolume([{ weight: 50, reps: 10 }, { weight: 55, reps: 8 }]), 940);
+  assert.throws(() => calculateVolume([{ weight: 50, reps: 2.5 }]));
 });
 
 test('calculates percentage progression', () => {
@@ -25,4 +27,5 @@ test('calculates percentage progression', () => {
 
 test('handles a zero baseline', () => {
   assert.equal(percentageChange(0, 40), 100);
+  assert.throws(() => percentageChange(-1, 40));
 });
