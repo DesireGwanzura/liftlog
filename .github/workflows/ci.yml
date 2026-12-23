@@ -23,7 +23,8 @@ jobs:
       - run: npm install
       - run: npm test -- --coverage
       - run: npm run typecheck
-      - run: npx expo export --platform all
+      - run: npx expo export --platform android
+      - run: npx expo export --platform ios
 
   android:
     name: Android debug APK
